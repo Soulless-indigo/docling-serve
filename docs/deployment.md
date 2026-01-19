@@ -7,6 +7,7 @@ Choose the deployment option that best fits your setup.
 - **[Local GPU NVIDIA](#local-gpu-nvidia)**: For deploying the application locally on a machine with a supported NVIDIA GPU (using Docker Compose).
 - **[Local GPU AMD](#local-gpu-amd)**: For deploying the application locally on a machine with a supported AMD GPU (using Docker Compose).
 - **[OpenShift](#openshift)**: For deploying the application on an OpenShift cluster, designed for cloud-native environments.
+- **[Cloud Foundry](./cloudfoundry-deployment.md)**: For deploying the application on Cloud Foundry platforms (IBM Cloud, SAP BTP, etc.).
 
 ---
 

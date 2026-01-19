@@ -1,0 +1,95 @@
+# Cloud Foundry ignore file
+# Excludes files from being uploaded to Cloud Foundry
+
+# Development artifacts
+model_artifacts/
+scratch/
+.md-lint
+actionlint
+
+# Git
+.git/
+.gitignore
+.github/
+
+# CI/CD
+.gitlab-ci.yml
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+.eggs/
+dist/
+build/
+*.egg
+.Python
+.pytest_cache/
+.coverage
+.tox/
+.nox/
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+.virtualenv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Documentation and examples
+docs/
+examples/
+tests/
+*.md
+!README.md
+
+# Container files
+Containerfile
+Dockerfile
+docker-compose.yml
+.dockerignore
+
+# Kubernetes and OpenShift manifests
+*.yaml
+*.yml
+!manifest.yml
+!runtime.txt
+
+# Development tools
+Makefile
+.pre-commit-config.yaml
+.editorconfig
+
+# Logs and temporary files
+*.log
+*.tmp
+*.temp
+cookies.txt
+
+# Test files
+test_*.py
+*_test.py
+
+# CI/CD workflows
+.github/
+.gitlab-ci.yml
+
+# Lock files (uv.lock should be kept)
+# uv.lock
+
+# OS files
+.DS_Store
+Thumbs.db

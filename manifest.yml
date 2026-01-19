@@ -1,0 +1,127 @@
+---
+applications:
+- name: docling-serve
+  memory: 4G
+  disk_quota: 8G
+  instances: 1
+  buildpacks:
+    - python_buildpack
+  stack: cflinuxfs4
+
+  command: docling-serve run --host 0.0.0.0 --port $PORT
+
+  env:
+    # Python configuration
+    PYTHONUNBUFFERED: "1"
+    PYTHONIOENCODING: "utf-8"
+
+    # Uvicorn server settings
+    UVICORN_HOST: "0.0.0.0"
+    UVICORN_PORT: "5001"
+    UVICORN_WORKERS: "2"
+    UVICORN_PROXY_HEADERS: "true"
+    UVICORN_TIMEOUT_KEEP_ALIVE: "60"
+
+    # Docling Serve settings
+    DOCLING_SERVE_ENABLE_UI: "false"
+    DOCLING_SERVE_LOAD_MODELS_AT_BOOT: "true"
+    DOCLING_SERVE_OPTIONS_CACHE_SIZE: "2"
+    DOCLING_SERVE_ENABLE_REMOTE_SERVICES: "false"
+    DOCLING_SERVE_ALLOW_EXTERNAL_PLUGINS: "false"
+    DOCLING_SERVE_SHOW_VERSION_INFO: "true"
+    DOCLING_SERVE_MAX_DOCUMENT_TIMEOUT: "3600"
+    DOCLING_SERVE_SINGLE_USE_RESULTS: "true"
+    DOCLING_SERVE_RESULT_REMOVAL_DELAY: "300"
+
+    # CORS settings
+    DOCLING_SERVE_CORS_ORIGINS: '["*"]'
+    DOCLING_SERVE_CORS_METHODS: '["*"]'
+    DOCLING_SERVE_CORS_HEADERS: '["*"]'
+
+    # Async engine (local by default)
+    DOCLING_SERVE_ENG_KIND: "local"
+    DOCLING_SERVE_ENG_LOC_NUM_WORKERS: "2"
+    DOCLING_SERVE_ENG_LOC_SHARE_MODELS: "false"
+
+    # OpenTelemetry settings
+    DOCLING_SERVE_OTEL_ENABLE_METRICS: "true"
+    DOCLING_SERVE_OTEL_ENABLE_TRACES: "false"
+    DOCLING_SERVE_OTEL_ENABLE_PROMETHEUS: "true"
+    DOCLING_SERVE_OTEL_ENABLE_OTLP_METRICS: "false"
+    DOCLING_SERVE_OTEL_SERVICE_NAME: "docling-serve"
+
+    # Performance tuning
+    OMP_NUM_THREADS: "4"
+
+    # API Key (optional - set via Cloud Foundry variable)
+    # DOCLING_SERVE_API_KEY: ""
+
+  routes:
+  - route: docling-serve.((domain))
+
+  health-check-type: http
+  health-check-http-endpoint: /health
+  timeout: 180
+
+  # Services to bind (uncomment if using Redis for RQ engine)
+  # services:
+  #   - docling-redis
+
+---
+# Optional: Configuration for using Redis Queue (RQ) engine
+# Uncomment this section if you want to use RQ with Redis
+# applications:
+# - name: docling-serve-rq
+#   memory: 4G
+#   disk_quota: 8G
+#   instances: 1
+#   buildpacks:
+#     - python_buildpack
+#   stack: cflinuxfs4
+#
+#   command: docling-serve run --host 0.0.0.0 --port $PORT
+#
+#   env:
+#     PYTHONUNBUFFERED: "1"
+#     UVICORN_HOST: "0.0.0.0"
+#     UVICORN_WORKERS: "2"
+#     DOCLING_SERVE_ENG_KIND: "rq"
+#     DOCLING_SERVE_ENG_RQ_REDIS_URL: "redis://user:password@redis-host:6379/"
+#     DOCLING_SERVE_ENG_RQ_RESULTS_PREFIX: "docling:results"
+#     DOCLING_SERVE_ENG_RQ_SUB_CHANNEL: "docling:updates"
+#     DOCLING_SERVE_ENG_RQ_RESULTS_TTL: "14400"
+#
+#   services:
+#     - docling-redis
+#
+#   health-check-type: http
+#   health-check-http-endpoint: /health
+
+---
+# Optional: RQ Worker instances (uncomment if using RQ engine)
+# applications:
+# - name: docling-serve-rq-worker
+#   memory: 4G
+#   disk_quota: 8G
+#   instances: 2
+#   buildpacks:
+#     - python_buildpack
+#   stack: cflinuxfs4
+#
+#   command: docling-serve rq-worker
+#
+#   env:
+#     PYTHONUNBUFFERED: "1"
+#     DOCLING_SERVE_ENG_KIND: "rq"
+#     DOCLING_SERVE_ENG_RQ_REDIS_URL: "redis://user:password@redis-host:6379/"
+#     DOCLING_SERVE_ENG_RQ_RESULTS_PREFIX: "docling:results"
+#     DOCLING_SERVE_ENG_RQ_SUB_CHANNEL: "docling:updates"
+#     DOCLING_SERVE_ENG_RQ_RESULTS_TTL: "14400"
+#     DOCLING_SERVE_LOAD_MODELS_AT_BOOT: "true"
+#     OMP_NUM_THREADS: "4"
+#
+#   services:
+#     - docling-redis
+#
+#   health-check-type: process
+#   no-route: true
